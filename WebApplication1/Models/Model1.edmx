@@ -1,0 +1,1230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="QL_DOGIADUNGModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CHITIET_DONHANG">
+          <Key>
+            <PropertyRef Name="MACT_DON" />
+          </Key>
+          <Property Name="MACT_DON" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MADH" Type="char" MaxLength="10" />
+          <Property Name="MASP" Type="char" MaxLength="10" />
+          <Property Name="SOLUONG" Type="int" />
+          <Property Name="GIA" Type="int" />
+          <Property Name="GIAMGIA" Type="int" />
+          <Property Name="THANHTIEN" Type="int" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="CHITIET_GIOHANG">
+          <Key>
+            <PropertyRef Name="MACT_GIOHANG" />
+          </Key>
+          <Property Name="MACT_GIOHANG" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MAGH" Type="char" MaxLength="10" />
+          <Property Name="MASP" Type="char" MaxLength="10" />
+          <Property Name="SOLUONG" Type="int" />
+          <Property Name="GIA" Type="int" />
+          <Property Name="NGAYTHEM" Type="date" />
+        </EntityType>
+        <EntityType Name="DANHGIA">
+          <Key>
+            <PropertyRef Name="MADG" />
+          </Key>
+          <Property Name="MADG" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MAKH" Type="char" MaxLength="10" />
+          <Property Name="MASP" Type="char" MaxLength="10" />
+          <Property Name="SOSAO" Type="int" />
+          <Property Name="BINHLUAN" Type="nvarchar" MaxLength="100" />
+          <Property Name="NGAYDANHGIA" Type="date" />
+        </EntityType>
+        <EntityType Name="DANHMUC">
+          <Key>
+            <PropertyRef Name="MADM" />
+          </Key>
+          <Property Name="MADM" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENDM" Type="nvarchar" MaxLength="50" />
+          <Property Name="MANHOM" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="DONHANG">
+          <Key>
+            <PropertyRef Name="MADH" />
+          </Key>
+          <Property Name="MADH" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MAKH" Type="char" MaxLength="10" />
+          <Property Name="NGAYDAT" Type="date" />
+          <Property Name="TONGTIEN" Type="int" />
+          <Property Name="MATT_DON" Type="char" MaxLength="10" />
+          <Property Name="MAPT" Type="char" MaxLength="10" />
+          <Property Name="DIACHIGIAO" Type="nvarchar" MaxLength="100" />
+          <Property Name="PHISHIP" Type="int" />
+          <Property Name="TONGTHANHTOAN" Type="int" StoreGeneratedPattern="Computed" />
+          <Property Name="NGAYGIAO" Type="date" />
+        </EntityType>
+        <EntityType Name="GIOHANG">
+          <Key>
+            <PropertyRef Name="MAGH" />
+          </Key>
+          <Property Name="MAGH" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MAKH" Type="char" MaxLength="10" />
+          <Property Name="NGAYTAO" Type="date" />
+        </EntityType>
+        <EntityType Name="KHACHHANG">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="HOTEN" Type="nvarchar" MaxLength="50" />
+          <Property Name="EMAIL" Type="char" MaxLength="50" />
+          <Property Name="SDT" Type="char" MaxLength="10" />
+          <Property Name="DIACHI" Type="nvarchar" MaxLength="100" />
+          <Property Name="MATK" Type="char" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="LOAINGUOIDUNG">
+          <Key>
+            <PropertyRef Name="MALOAI" />
+          </Key>
+          <Property Name="MALOAI" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENLOAI" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="NHOMSP">
+          <Key>
+            <PropertyRef Name="MANHOM" />
+          </Key>
+          <Property Name="MANHOM" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TENNHOM" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="PT_THANHTOAN">
+          <Key>
+            <PropertyRef Name="MAPT" />
+          </Key>
+          <Property Name="MAPT" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENPT" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="SANPHAM">
+          <Key>
+            <PropertyRef Name="MASP" />
+          </Key>
+          <Property Name="MASP" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENSP" Type="nvarchar" MaxLength="100" />
+          <Property Name="MOTA" Type="nvarchar" MaxLength="600" />
+          <Property Name="GIA" Type="int" />
+          <Property Name="SOLUONGTON" Type="int" />
+          <Property Name="HINHDAIDIEN" Type="varchar" MaxLength="50" />
+          <Property Name="DSHINH" Type="varchar" MaxLength="150" />
+          <Property Name="MADM" Type="char" MaxLength="10" />
+          <Property Name="MATH" Type="char" MaxLength="10" />
+          <Property Name="MATT" Type="char" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TAIKHOAN">
+          <Key>
+            <PropertyRef Name="MATK" />
+          </Key>
+          <Property Name="MATK" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="MALOAI" Type="char" MaxLength="10" />
+          <Property Name="TENDANGNHAP" Type="varchar" MaxLength="50" />
+          <Property Name="MATKHAU" Type="varchar" MaxLength="50" />
+          <Property Name="MA_TTTK" Type="char" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="THONGTIN_CUAHANG">
+          <Key>
+            <PropertyRef Name="MACH" />
+          </Key>
+          <Property Name="MACH" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENCUAHANG" Type="nvarchar" MaxLength="50" />
+          <Property Name="CHUCUAHANG" Type="nvarchar" MaxLength="100" />
+          <Property Name="EMAIL" Type="char" MaxLength="50" />
+          <Property Name="SDT" Type="char" MaxLength="10" />
+          <Property Name="DIACHI" Type="nvarchar" MaxLength="100" />
+          <Property Name="NGAYTAO" Type="date" />
+          <Property Name="MATK" Type="char" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="THUONGHIEU">
+          <Key>
+            <PropertyRef Name="MATH" />
+          </Key>
+          <Property Name="MATH" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENTH" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TRANGTHAI">
+          <Key>
+            <PropertyRef Name="MATT" />
+          </Key>
+          <Property Name="MATT" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENTT" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TRANGTHAI_DONHANG">
+          <Key>
+            <PropertyRef Name="MATT_DON" />
+          </Key>
+          <Property Name="MATT_DON" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TENTT_DON" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TRANGTHAI_TAIKHOAN">
+          <Key>
+            <PropertyRef Name="MA_TTTK" />
+          </Key>
+          <Property Name="MA_TTTK" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="TEN_TTTK" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_CHITIET_DH">
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="0..1" />
+          <End Role="CHITIET_DONHANG" Type="Self.CHITIET_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DONHANG">
+              <PropertyRef Name="MADH" />
+            </Principal>
+            <Dependent Role="CHITIET_DONHANG">
+              <PropertyRef Name="MADH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CHITIET_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+          <End Role="CHITIET_DONHANG" Type="Self.CHITIET_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASP" />
+            </Principal>
+            <Dependent Role="CHITIET_DONHANG">
+              <PropertyRef Name="MASP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CTGH_GH">
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="0..1" />
+          <End Role="CHITIET_GIOHANG" Type="Self.CHITIET_GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GIOHANG">
+              <PropertyRef Name="MAGH" />
+            </Principal>
+            <Dependent Role="CHITIET_GIOHANG">
+              <PropertyRef Name="MAGH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CTGH_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+          <End Role="CHITIET_GIOHANG" Type="Self.CHITIET_GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASP" />
+            </Principal>
+            <Dependent Role="CHITIET_GIOHANG">
+              <PropertyRef Name="MASP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DANHGIA_KH">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="0..1" />
+          <End Role="DANHGIA" Type="Self.DANHGIA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="DANHGIA">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DANHGIA_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+          <End Role="DANHGIA" Type="Self.DANHGIA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASP" />
+            </Principal>
+            <Dependent Role="DANHGIA">
+              <PropertyRef Name="MASP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DANHMUC_NHOM">
+          <End Role="NHOMSP" Type="Self.NHOMSP" Multiplicity="0..1" />
+          <End Role="DANHMUC" Type="Self.DANHMUC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NHOMSP">
+              <PropertyRef Name="MANHOM" />
+            </Principal>
+            <Dependent Role="DANHMUC">
+              <PropertyRef Name="MANHOM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DONHANG_KHACH">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DONHANG_PT">
+          <End Role="PT_THANHTOAN" Type="Self.PT_THANHTOAN" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PT_THANHTOAN">
+              <PropertyRef Name="MAPT" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MAPT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DONHANG_TT_DON">
+          <End Role="TRANGTHAI_DONHANG" Type="Self.TRANGTHAI_DONHANG" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANGTHAI_DONHANG">
+              <PropertyRef Name="MATT_DON" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MATT_DON" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GIOHANG">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="0..1" />
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KHACHHANG_TK">
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="MATK" />
+            </Principal>
+            <Dependent Role="KHACHHANG">
+              <PropertyRef Name="MATK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NGUOIBAN_TK">
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
+          <End Role="THONGTIN_CUAHANG" Type="Self.THONGTIN_CUAHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="MATK" />
+            </Principal>
+            <Dependent Role="THONGTIN_CUAHANG">
+              <PropertyRef Name="MATK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_DM">
+          <End Role="DANHMUC" Type="Self.DANHMUC" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANHMUC">
+              <PropertyRef Name="MADM" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="MADM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_TH">
+          <End Role="THUONGHIEU" Type="Self.THUONGHIEU" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="THUONGHIEU">
+              <PropertyRef Name="MATH" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="MATH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_TT">
+          <End Role="TRANGTHAI" Type="Self.TRANGTHAI" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANGTHAI">
+              <PropertyRef Name="MATT" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="MATT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TAIKHOAN">
+          <End Role="LOAINGUOIDUNG" Type="Self.LOAINGUOIDUNG" Multiplicity="0..1" />
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOAINGUOIDUNG">
+              <PropertyRef Name="MALOAI" />
+            </Principal>
+            <Dependent Role="TAIKHOAN">
+              <PropertyRef Name="MALOAI" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TAIKHOAN_TTTK">
+          <End Role="TRANGTHAI_TAIKHOAN" Type="Self.TRANGTHAI_TAIKHOAN" Multiplicity="0..1" />
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANGTHAI_TAIKHOAN">
+              <PropertyRef Name="MA_TTTK" />
+            </Principal>
+            <Dependent Role="TAIKHOAN">
+              <PropertyRef Name="MA_TTTK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QL_DOGIADUNGModelStoreContainer">
+          <EntitySet Name="CHITIET_DONHANG" EntityType="Self.CHITIET_DONHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHITIET_GIOHANG" EntityType="Self.CHITIET_GIOHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DANHGIA" EntityType="Self.DANHGIA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DANHMUC" EntityType="Self.DANHMUC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DONHANG" EntityType="Self.DONHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GIOHANG" EntityType="Self.GIOHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KHACHHANG" EntityType="Self.KHACHHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LOAINGUOIDUNG" EntityType="Self.LOAINGUOIDUNG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NHOMSP" EntityType="Self.NHOMSP" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PT_THANHTOAN" EntityType="Self.PT_THANHTOAN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SANPHAM" EntityType="Self.SANPHAM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TAIKHOAN" EntityType="Self.TAIKHOAN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="THONGTIN_CUAHANG" EntityType="Self.THONGTIN_CUAHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="THUONGHIEU" EntityType="Self.THUONGHIEU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRANGTHAI" EntityType="Self.TRANGTHAI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRANGTHAI_DONHANG" EntityType="Self.TRANGTHAI_DONHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRANGTHAI_TAIKHOAN" EntityType="Self.TRANGTHAI_TAIKHOAN" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_CHITIET_DH" Association="Self.FK_CHITIET_DH">
+            <End Role="DONHANG" EntitySet="DONHANG" />
+            <End Role="CHITIET_DONHANG" EntitySet="CHITIET_DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CHITIET_SP" Association="Self.FK_CHITIET_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+            <End Role="CHITIET_DONHANG" EntitySet="CHITIET_DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CTGH_GH" Association="Self.FK_CTGH_GH">
+            <End Role="GIOHANG" EntitySet="GIOHANG" />
+            <End Role="CHITIET_GIOHANG" EntitySet="CHITIET_GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CTGH_SP" Association="Self.FK_CTGH_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+            <End Role="CHITIET_GIOHANG" EntitySet="CHITIET_GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DANHGIA_KH" Association="Self.FK_DANHGIA_KH">
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+            <End Role="DANHGIA" EntitySet="DANHGIA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DANHGIA_SP" Association="Self.FK_DANHGIA_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+            <End Role="DANHGIA" EntitySet="DANHGIA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DANHMUC_NHOM" Association="Self.FK_DANHMUC_NHOM">
+            <End Role="NHOMSP" EntitySet="NHOMSP" />
+            <End Role="DANHMUC" EntitySet="DANHMUC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DONHANG_KHACH" Association="Self.FK_DONHANG_KHACH">
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+            <End Role="DONHANG" EntitySet="DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DONHANG_PT" Association="Self.FK_DONHANG_PT">
+            <End Role="PT_THANHTOAN" EntitySet="PT_THANHTOAN" />
+            <End Role="DONHANG" EntitySet="DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DONHANG_TT_DON" Association="Self.FK_DONHANG_TT_DON">
+            <End Role="TRANGTHAI_DONHANG" EntitySet="TRANGTHAI_DONHANG" />
+            <End Role="DONHANG" EntitySet="DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GIOHANG" Association="Self.FK_GIOHANG">
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+            <End Role="GIOHANG" EntitySet="GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KHACHHANG_TK" Association="Self.FK_KHACHHANG_TK">
+            <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
+            <End Role="KHACHHANG" EntitySet="KHACHHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NGUOIBAN_TK" Association="Self.FK_NGUOIBAN_TK">
+            <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
+            <End Role="THONGTIN_CUAHANG" EntitySet="THONGTIN_CUAHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_DM" Association="Self.FK_SP_DM">
+            <End Role="DANHMUC" EntitySet="DANHMUC" />
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_TH" Association="Self.FK_SP_TH">
+            <End Role="THUONGHIEU" EntitySet="THUONGHIEU" />
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_TT" Association="Self.FK_SP_TT">
+            <End Role="TRANGTHAI" EntitySet="TRANGTHAI" />
+            <End Role="SANPHAM" EntitySet="SANPHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TAIKHOAN" Association="Self.FK_TAIKHOAN">
+            <End Role="LOAINGUOIDUNG" EntitySet="LOAINGUOIDUNG" />
+            <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TAIKHOAN_TTTK" Association="Self.FK_TAIKHOAN_TTTK">
+            <End Role="TRANGTHAI_TAIKHOAN" EntitySet="TRANGTHAI_TAIKHOAN" />
+            <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="QL_DOGIADUNGModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CHITIET_DONHANG">
+          <Key>
+            <PropertyRef Name="MACT_DON" />
+          </Key>
+          <Property Name="MACT_DON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MADH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MASP" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="SOLUONG" Type="Int32" />
+          <Property Name="GIA" Type="Int32" />
+          <Property Name="GIAMGIA" Type="Int32" />
+          <Property Name="THANHTIEN" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="DONHANG" Relationship="Self.FK_CHITIET_DH" FromRole="CHITIET_DONHANG" ToRole="DONHANG" />
+          <NavigationProperty Name="SANPHAM" Relationship="Self.FK_CHITIET_SP" FromRole="CHITIET_DONHANG" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="CHITIET_GIOHANG">
+          <Key>
+            <PropertyRef Name="MACT_GIOHANG" />
+          </Key>
+          <Property Name="MACT_GIOHANG" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MAGH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MASP" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="SOLUONG" Type="Int32" />
+          <Property Name="GIA" Type="Int32" />
+          <Property Name="NGAYTHEM" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="GIOHANG" Relationship="Self.FK_CTGH_GH" FromRole="CHITIET_GIOHANG" ToRole="GIOHANG" />
+          <NavigationProperty Name="SANPHAM" Relationship="Self.FK_CTGH_SP" FromRole="CHITIET_GIOHANG" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="DANHGIA">
+          <Key>
+            <PropertyRef Name="MADG" />
+          </Key>
+          <Property Name="MADG" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MAKH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MASP" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="SOSAO" Type="Int32" />
+          <Property Name="BINHLUAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NGAYDANHGIA" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_DANHGIA_KH" FromRole="DANHGIA" ToRole="KHACHHANG" />
+          <NavigationProperty Name="SANPHAM" Relationship="Self.FK_DANHGIA_SP" FromRole="DANHGIA" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="DANHMUC">
+          <Key>
+            <PropertyRef Name="MADM" />
+          </Key>
+          <Property Name="MADM" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENDM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MANHOM" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="NHOMSP" Relationship="Self.FK_DANHMUC_NHOM" FromRole="DANHMUC" ToRole="NHOMSP" />
+          <NavigationProperty Name="SANPHAMs" Relationship="Self.FK_SP_DM" FromRole="DANHMUC" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="DONHANG">
+          <Key>
+            <PropertyRef Name="MADH" />
+          </Key>
+          <Property Name="MADH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MAKH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="NGAYDAT" Type="DateTime" Precision="0" />
+          <Property Name="TONGTIEN" Type="Int32" />
+          <Property Name="MATT_DON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MAPT" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="DIACHIGIAO" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PHISHIP" Type="Int32" />
+          <Property Name="TONGTHANHTOAN" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="NGAYGIAO" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="CHITIET_DONHANG" Relationship="Self.FK_CHITIET_DH" FromRole="DONHANG" ToRole="CHITIET_DONHANG" />
+          <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_DONHANG_KHACH" FromRole="DONHANG" ToRole="KHACHHANG" />
+          <NavigationProperty Name="PT_THANHTOAN" Relationship="Self.FK_DONHANG_PT" FromRole="DONHANG" ToRole="PT_THANHTOAN" />
+          <NavigationProperty Name="TRANGTHAI_DONHANG" Relationship="Self.FK_DONHANG_TT_DON" FromRole="DONHANG" ToRole="TRANGTHAI_DONHANG" />
+        </EntityType>
+        <EntityType Name="GIOHANG">
+          <Key>
+            <PropertyRef Name="MAGH" />
+          </Key>
+          <Property Name="MAGH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MAKH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="NGAYTAO" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="CHITIET_GIOHANG" Relationship="Self.FK_CTGH_GH" FromRole="GIOHANG" ToRole="CHITIET_GIOHANG" />
+          <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_GIOHANG" FromRole="GIOHANG" ToRole="KHACHHANG" />
+        </EntityType>
+        <EntityType Name="KHACHHANG">
+          <Key>
+            <PropertyRef Name="MAKH" />
+          </Key>
+          <Property Name="MAKH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="HOTEN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EMAIL" Type="String" MaxLength="50" FixedLength="true" Unicode="false" />
+          <Property Name="SDT" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="DIACHI" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MATK" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="DANHGIAs" Relationship="Self.FK_DANHGIA_KH" FromRole="KHACHHANG" ToRole="DANHGIA" />
+          <NavigationProperty Name="DONHANGs" Relationship="Self.FK_DONHANG_KHACH" FromRole="KHACHHANG" ToRole="DONHANG" />
+          <NavigationProperty Name="GIOHANGs" Relationship="Self.FK_GIOHANG" FromRole="KHACHHANG" ToRole="GIOHANG" />
+          <NavigationProperty Name="TAIKHOAN" Relationship="Self.FK_KHACHHANG_TK" FromRole="KHACHHANG" ToRole="TAIKHOAN" />
+        </EntityType>
+        <EntityType Name="LOAINGUOIDUNG">
+          <Key>
+            <PropertyRef Name="MALOAI" />
+          </Key>
+          <Property Name="MALOAI" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENLOAI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TAIKHOANs" Relationship="Self.FK_TAIKHOAN" FromRole="LOAINGUOIDUNG" ToRole="TAIKHOAN" />
+        </EntityType>
+        <EntityType Name="NHOMSP">
+          <Key>
+            <PropertyRef Name="MANHOM" />
+          </Key>
+          <Property Name="MANHOM" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TENNHOM" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DANHMUCs" Relationship="Self.FK_DANHMUC_NHOM" FromRole="NHOMSP" ToRole="DANHMUC" />
+        </EntityType>
+        <EntityType Name="PT_THANHTOAN">
+          <Key>
+            <PropertyRef Name="MAPT" />
+          </Key>
+          <Property Name="MAPT" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENPT" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DONHANGs" Relationship="Self.FK_DONHANG_PT" FromRole="PT_THANHTOAN" ToRole="DONHANG" />
+        </EntityType>
+        <EntityType Name="SANPHAM">
+          <Key>
+            <PropertyRef Name="MASP" />
+          </Key>
+          <Property Name="MASP" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENSP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MOTA" Type="String" MaxLength="600" FixedLength="false" Unicode="true" />
+          <Property Name="GIA" Type="Int32" />
+          <Property Name="SOLUONGTON" Type="Int32" />
+          <Property Name="HINHDAIDIEN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DSHINH" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="MADM" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MATH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="MATT" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="CHITIET_DONHANG" Relationship="Self.FK_CHITIET_SP" FromRole="SANPHAM" ToRole="CHITIET_DONHANG" />
+          <NavigationProperty Name="CHITIET_GIOHANG" Relationship="Self.FK_CTGH_SP" FromRole="SANPHAM" ToRole="CHITIET_GIOHANG" />
+          <NavigationProperty Name="DANHGIAs" Relationship="Self.FK_DANHGIA_SP" FromRole="SANPHAM" ToRole="DANHGIA" />
+          <NavigationProperty Name="DANHMUC" Relationship="Self.FK_SP_DM" FromRole="SANPHAM" ToRole="DANHMUC" />
+          <NavigationProperty Name="THUONGHIEU" Relationship="Self.FK_SP_TH" FromRole="SANPHAM" ToRole="THUONGHIEU" />
+          <NavigationProperty Name="TRANGTHAI" Relationship="Self.FK_SP_TT" FromRole="SANPHAM" ToRole="TRANGTHAI" />
+        </EntityType>
+        <EntityType Name="TAIKHOAN">
+          <Key>
+            <PropertyRef Name="MATK" />
+          </Key>
+          <Property Name="MATK" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="MALOAI" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="TENDANGNHAP" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MATKHAU" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MA_TTTK" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="KHACHHANGs" Relationship="Self.FK_KHACHHANG_TK" FromRole="TAIKHOAN" ToRole="KHACHHANG" />
+          <NavigationProperty Name="LOAINGUOIDUNG" Relationship="Self.FK_TAIKHOAN" FromRole="TAIKHOAN" ToRole="LOAINGUOIDUNG" />
+          <NavigationProperty Name="THONGTIN_CUAHANG" Relationship="Self.FK_NGUOIBAN_TK" FromRole="TAIKHOAN" ToRole="THONGTIN_CUAHANG" />
+          <NavigationProperty Name="TRANGTHAI_TAIKHOAN" Relationship="Self.FK_TAIKHOAN_TTTK" FromRole="TAIKHOAN" ToRole="TRANGTHAI_TAIKHOAN" />
+        </EntityType>
+        <EntityType Name="THONGTIN_CUAHANG">
+          <Key>
+            <PropertyRef Name="MACH" />
+          </Key>
+          <Property Name="MACH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENCUAHANG" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CHUCUAHANG" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EMAIL" Type="String" MaxLength="50" FixedLength="true" Unicode="false" />
+          <Property Name="SDT" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="DIACHI" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NGAYTAO" Type="DateTime" Precision="0" />
+          <Property Name="MATK" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="TAIKHOAN" Relationship="Self.FK_NGUOIBAN_TK" FromRole="THONGTIN_CUAHANG" ToRole="TAIKHOAN" />
+        </EntityType>
+        <EntityType Name="THUONGHIEU">
+          <Key>
+            <PropertyRef Name="MATH" />
+          </Key>
+          <Property Name="MATH" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENTH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SANPHAMs" Relationship="Self.FK_SP_TH" FromRole="THUONGHIEU" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="TRANGTHAI">
+          <Key>
+            <PropertyRef Name="MATT" />
+          </Key>
+          <Property Name="MATT" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENTT" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SANPHAMs" Relationship="Self.FK_SP_TT" FromRole="TRANGTHAI" ToRole="SANPHAM" />
+        </EntityType>
+        <EntityType Name="TRANGTHAI_DONHANG">
+          <Key>
+            <PropertyRef Name="MATT_DON" />
+          </Key>
+          <Property Name="MATT_DON" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TENTT_DON" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DONHANGs" Relationship="Self.FK_DONHANG_TT_DON" FromRole="TRANGTHAI_DONHANG" ToRole="DONHANG" />
+        </EntityType>
+        <EntityType Name="TRANGTHAI_TAIKHOAN">
+          <Key>
+            <PropertyRef Name="MA_TTTK" />
+          </Key>
+          <Property Name="MA_TTTK" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TEN_TTTK" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TAIKHOANs" Relationship="Self.FK_TAIKHOAN_TTTK" FromRole="TRANGTHAI_TAIKHOAN" ToRole="TAIKHOAN" />
+        </EntityType>
+        <Association Name="FK_CHITIET_DH">
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="0..1" />
+          <End Role="CHITIET_DONHANG" Type="Self.CHITIET_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DONHANG">
+              <PropertyRef Name="MADH" />
+            </Principal>
+            <Dependent Role="CHITIET_DONHANG">
+              <PropertyRef Name="MADH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CHITIET_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+          <End Role="CHITIET_DONHANG" Type="Self.CHITIET_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASP" />
+            </Principal>
+            <Dependent Role="CHITIET_DONHANG">
+              <PropertyRef Name="MASP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CTGH_GH">
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="0..1" />
+          <End Role="CHITIET_GIOHANG" Type="Self.CHITIET_GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GIOHANG">
+              <PropertyRef Name="MAGH" />
+            </Principal>
+            <Dependent Role="CHITIET_GIOHANG">
+              <PropertyRef Name="MAGH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CTGH_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+          <End Role="CHITIET_GIOHANG" Type="Self.CHITIET_GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASP" />
+            </Principal>
+            <Dependent Role="CHITIET_GIOHANG">
+              <PropertyRef Name="MASP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DANHGIA_KH">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="0..1" />
+          <End Role="DANHGIA" Type="Self.DANHGIA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="DANHGIA">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DANHGIA_SP">
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+          <End Role="DANHGIA" Type="Self.DANHGIA" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SANPHAM">
+              <PropertyRef Name="MASP" />
+            </Principal>
+            <Dependent Role="DANHGIA">
+              <PropertyRef Name="MASP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DANHMUC_NHOM">
+          <End Role="NHOMSP" Type="Self.NHOMSP" Multiplicity="0..1" />
+          <End Role="DANHMUC" Type="Self.DANHMUC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NHOMSP">
+              <PropertyRef Name="MANHOM" />
+            </Principal>
+            <Dependent Role="DANHMUC">
+              <PropertyRef Name="MANHOM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_DM">
+          <End Role="DANHMUC" Type="Self.DANHMUC" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANHMUC">
+              <PropertyRef Name="MADM" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="MADM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DONHANG_KHACH">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DONHANG_PT">
+          <End Role="PT_THANHTOAN" Type="Self.PT_THANHTOAN" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PT_THANHTOAN">
+              <PropertyRef Name="MAPT" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MAPT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DONHANG_TT_DON">
+          <End Role="TRANGTHAI_DONHANG" Type="Self.TRANGTHAI_DONHANG" Multiplicity="0..1" />
+          <End Role="DONHANG" Type="Self.DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANGTHAI_DONHANG">
+              <PropertyRef Name="MATT_DON" />
+            </Principal>
+            <Dependent Role="DONHANG">
+              <PropertyRef Name="MATT_DON" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GIOHANG">
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="0..1" />
+          <End Role="GIOHANG" Type="Self.GIOHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACHHANG">
+              <PropertyRef Name="MAKH" />
+            </Principal>
+            <Dependent Role="GIOHANG">
+              <PropertyRef Name="MAKH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KHACHHANG_TK">
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
+          <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="MATK" />
+            </Principal>
+            <Dependent Role="KHACHHANG">
+              <PropertyRef Name="MATK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TAIKHOAN">
+          <End Role="LOAINGUOIDUNG" Type="Self.LOAINGUOIDUNG" Multiplicity="0..1" />
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LOAINGUOIDUNG">
+              <PropertyRef Name="MALOAI" />
+            </Principal>
+            <Dependent Role="TAIKHOAN">
+              <PropertyRef Name="MALOAI" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_TH">
+          <End Role="THUONGHIEU" Type="Self.THUONGHIEU" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="THUONGHIEU">
+              <PropertyRef Name="MATH" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="MATH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SP_TT">
+          <End Role="TRANGTHAI" Type="Self.TRANGTHAI" Multiplicity="0..1" />
+          <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANGTHAI">
+              <PropertyRef Name="MATT" />
+            </Principal>
+            <Dependent Role="SANPHAM">
+              <PropertyRef Name="MATT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NGUOIBAN_TK">
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
+          <End Role="THONGTIN_CUAHANG" Type="Self.THONGTIN_CUAHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAIKHOAN">
+              <PropertyRef Name="MATK" />
+            </Principal>
+            <Dependent Role="THONGTIN_CUAHANG">
+              <PropertyRef Name="MATK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TAIKHOAN_TTTK">
+          <End Role="TRANGTHAI_TAIKHOAN" Type="Self.TRANGTHAI_TAIKHOAN" Multiplicity="0..1" />
+          <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANGTHAI_TAIKHOAN">
+              <PropertyRef Name="MA_TTTK" />
+            </Principal>
+            <Dependent Role="TAIKHOAN">
+              <PropertyRef Name="MA_TTTK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QL_DOGIADUNGEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CHITIET_DONHANG" EntityType="Self.CHITIET_DONHANG" />
+          <EntitySet Name="CHITIET_GIOHANG" EntityType="Self.CHITIET_GIOHANG" />
+          <EntitySet Name="DANHGIAs" EntityType="Self.DANHGIA" />
+          <EntitySet Name="DANHMUCs" EntityType="Self.DANHMUC" />
+          <EntitySet Name="DONHANGs" EntityType="Self.DONHANG" />
+          <EntitySet Name="GIOHANGs" EntityType="Self.GIOHANG" />
+          <EntitySet Name="KHACHHANGs" EntityType="Self.KHACHHANG" />
+          <EntitySet Name="LOAINGUOIDUNGs" EntityType="Self.LOAINGUOIDUNG" />
+          <EntitySet Name="NHOMSPs" EntityType="Self.NHOMSP" />
+          <EntitySet Name="PT_THANHTOAN" EntityType="Self.PT_THANHTOAN" />
+          <EntitySet Name="SANPHAMs" EntityType="Self.SANPHAM" />
+          <EntitySet Name="TAIKHOANs" EntityType="Self.TAIKHOAN" />
+          <EntitySet Name="THONGTIN_CUAHANG" EntityType="Self.THONGTIN_CUAHANG" />
+          <EntitySet Name="THUONGHIEUx" EntityType="Self.THUONGHIEU" />
+          <EntitySet Name="TRANGTHAIs" EntityType="Self.TRANGTHAI" />
+          <EntitySet Name="TRANGTHAI_DONHANG" EntityType="Self.TRANGTHAI_DONHANG" />
+          <EntitySet Name="TRANGTHAI_TAIKHOAN" EntityType="Self.TRANGTHAI_TAIKHOAN" />
+          <AssociationSet Name="FK_CHITIET_DH" Association="Self.FK_CHITIET_DH">
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+            <End Role="CHITIET_DONHANG" EntitySet="CHITIET_DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CHITIET_SP" Association="Self.FK_CHITIET_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAMs" />
+            <End Role="CHITIET_DONHANG" EntitySet="CHITIET_DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CTGH_GH" Association="Self.FK_CTGH_GH">
+            <End Role="GIOHANG" EntitySet="GIOHANGs" />
+            <End Role="CHITIET_GIOHANG" EntitySet="CHITIET_GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CTGH_SP" Association="Self.FK_CTGH_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAMs" />
+            <End Role="CHITIET_GIOHANG" EntitySet="CHITIET_GIOHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DANHGIA_KH" Association="Self.FK_DANHGIA_KH">
+            <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+            <End Role="DANHGIA" EntitySet="DANHGIAs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DANHGIA_SP" Association="Self.FK_DANHGIA_SP">
+            <End Role="SANPHAM" EntitySet="SANPHAMs" />
+            <End Role="DANHGIA" EntitySet="DANHGIAs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DANHMUC_NHOM" Association="Self.FK_DANHMUC_NHOM">
+            <End Role="NHOMSP" EntitySet="NHOMSPs" />
+            <End Role="DANHMUC" EntitySet="DANHMUCs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_DM" Association="Self.FK_SP_DM">
+            <End Role="DANHMUC" EntitySet="DANHMUCs" />
+            <End Role="SANPHAM" EntitySet="SANPHAMs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DONHANG_KHACH" Association="Self.FK_DONHANG_KHACH">
+            <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DONHANG_PT" Association="Self.FK_DONHANG_PT">
+            <End Role="PT_THANHTOAN" EntitySet="PT_THANHTOAN" />
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DONHANG_TT_DON" Association="Self.FK_DONHANG_TT_DON">
+            <End Role="TRANGTHAI_DONHANG" EntitySet="TRANGTHAI_DONHANG" />
+            <End Role="DONHANG" EntitySet="DONHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GIOHANG" Association="Self.FK_GIOHANG">
+            <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+            <End Role="GIOHANG" EntitySet="GIOHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KHACHHANG_TK" Association="Self.FK_KHACHHANG_TK">
+            <End Role="TAIKHOAN" EntitySet="TAIKHOANs" />
+            <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TAIKHOAN" Association="Self.FK_TAIKHOAN">
+            <End Role="LOAINGUOIDUNG" EntitySet="LOAINGUOIDUNGs" />
+            <End Role="TAIKHOAN" EntitySet="TAIKHOANs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_TH" Association="Self.FK_SP_TH">
+            <End Role="THUONGHIEU" EntitySet="THUONGHIEUx" />
+            <End Role="SANPHAM" EntitySet="SANPHAMs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SP_TT" Association="Self.FK_SP_TT">
+            <End Role="TRANGTHAI" EntitySet="TRANGTHAIs" />
+            <End Role="SANPHAM" EntitySet="SANPHAMs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NGUOIBAN_TK" Association="Self.FK_NGUOIBAN_TK">
+            <End Role="TAIKHOAN" EntitySet="TAIKHOANs" />
+            <End Role="THONGTIN_CUAHANG" EntitySet="THONGTIN_CUAHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TAIKHOAN_TTTK" Association="Self.FK_TAIKHOAN_TTTK">
+            <End Role="TRANGTHAI_TAIKHOAN" EntitySet="TRANGTHAI_TAIKHOAN" />
+            <End Role="TAIKHOAN" EntitySet="TAIKHOANs" />
+          </AssociationSet>
+          <EntitySet Name="sysdiagrams" EntityType="QL_DOGIADUNGModel.sysdiagram" />
+        </EntityContainer>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="QL_DOGIADUNGModelStoreContainer" CdmEntityContainer="QL_DOGIADUNGEntities">
+          <EntitySetMapping Name="CHITIET_DONHANG">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.CHITIET_DONHANG">
+              <MappingFragment StoreEntitySet="CHITIET_DONHANG">
+                <ScalarProperty Name="MACT_DON" ColumnName="MACT_DON" />
+                <ScalarProperty Name="MADH" ColumnName="MADH" />
+                <ScalarProperty Name="MASP" ColumnName="MASP" />
+                <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+                <ScalarProperty Name="GIA" ColumnName="GIA" />
+                <ScalarProperty Name="GIAMGIA" ColumnName="GIAMGIA" />
+                <ScalarProperty Name="THANHTIEN" ColumnName="THANHTIEN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHITIET_GIOHANG">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.CHITIET_GIOHANG">
+              <MappingFragment StoreEntitySet="CHITIET_GIOHANG">
+                <ScalarProperty Name="MACT_GIOHANG" ColumnName="MACT_GIOHANG" />
+                <ScalarProperty Name="MAGH" ColumnName="MAGH" />
+                <ScalarProperty Name="MASP" ColumnName="MASP" />
+                <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+                <ScalarProperty Name="GIA" ColumnName="GIA" />
+                <ScalarProperty Name="NGAYTHEM" ColumnName="NGAYTHEM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DANHGIAs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.DANHGIA">
+              <MappingFragment StoreEntitySet="DANHGIA">
+                <ScalarProperty Name="MADG" ColumnName="MADG" />
+                <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+                <ScalarProperty Name="MASP" ColumnName="MASP" />
+                <ScalarProperty Name="SOSAO" ColumnName="SOSAO" />
+                <ScalarProperty Name="BINHLUAN" ColumnName="BINHLUAN" />
+                <ScalarProperty Name="NGAYDANHGIA" ColumnName="NGAYDANHGIA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DANHMUCs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.DANHMUC">
+              <MappingFragment StoreEntitySet="DANHMUC">
+                <ScalarProperty Name="MADM" ColumnName="MADM" />
+                <ScalarProperty Name="TENDM" ColumnName="TENDM" />
+                <ScalarProperty Name="MANHOM" ColumnName="MANHOM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DONHANGs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.DONHANG">
+              <MappingFragment StoreEntitySet="DONHANG">
+                <ScalarProperty Name="MADH" ColumnName="MADH" />
+                <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+                <ScalarProperty Name="NGAYDAT" ColumnName="NGAYDAT" />
+                <ScalarProperty Name="TONGTIEN" ColumnName="TONGTIEN" />
+                <ScalarProperty Name="MATT_DON" ColumnName="MATT_DON" />
+                <ScalarProperty Name="MAPT" ColumnName="MAPT" />
+                <ScalarProperty Name="DIACHIGIAO" ColumnName="DIACHIGIAO" />
+                <ScalarProperty Name="PHISHIP" ColumnName="PHISHIP" />
+                <ScalarProperty Name="TONGTHANHTOAN" ColumnName="TONGTHANHTOAN" />
+                <ScalarProperty Name="NGAYGIAO" ColumnName="NGAYGIAO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GIOHANGs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.GIOHANG">
+              <MappingFragment StoreEntitySet="GIOHANG">
+                <ScalarProperty Name="MAGH" ColumnName="MAGH" />
+                <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+                <ScalarProperty Name="NGAYTAO" ColumnName="NGAYTAO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KHACHHANGs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.KHACHHANG">
+              <MappingFragment StoreEntitySet="KHACHHANG">
+                <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+                <ScalarProperty Name="HOTEN" ColumnName="HOTEN" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="SDT" ColumnName="SDT" />
+                <ScalarProperty Name="DIACHI" ColumnName="DIACHI" />
+                <ScalarProperty Name="MATK" ColumnName="MATK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LOAINGUOIDUNGs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.LOAINGUOIDUNG">
+              <MappingFragment StoreEntitySet="LOAINGUOIDUNG">
+                <ScalarProperty Name="MALOAI" ColumnName="MALOAI" />
+                <ScalarProperty Name="TENLOAI" ColumnName="TENLOAI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NHOMSPs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.NHOMSP">
+              <MappingFragment StoreEntitySet="NHOMSP">
+                <ScalarProperty Name="MANHOM" ColumnName="MANHOM" />
+                <ScalarProperty Name="TENNHOM" ColumnName="TENNHOM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PT_THANHTOAN">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.PT_THANHTOAN">
+              <MappingFragment StoreEntitySet="PT_THANHTOAN">
+                <ScalarProperty Name="MAPT" ColumnName="MAPT" />
+                <ScalarProperty Name="TENPT" ColumnName="TENPT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SANPHAMs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.SANPHAM">
+              <MappingFragment StoreEntitySet="SANPHAM">
+                <ScalarProperty Name="MASP" ColumnName="MASP" />
+                <ScalarProperty Name="TENSP" ColumnName="TENSP" />
+                <ScalarProperty Name="MOTA" ColumnName="MOTA" />
+                <ScalarProperty Name="GIA" ColumnName="GIA" />
+                <ScalarProperty Name="SOLUONGTON" ColumnName="SOLUONGTON" />
+                <ScalarProperty Name="HINHDAIDIEN" ColumnName="HINHDAIDIEN" />
+                <ScalarProperty Name="DSHINH" ColumnName="DSHINH" />
+                <ScalarProperty Name="MADM" ColumnName="MADM" />
+                <ScalarProperty Name="MATH" ColumnName="MATH" />
+                <ScalarProperty Name="MATT" ColumnName="MATT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAIKHOANs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.TAIKHOAN">
+              <MappingFragment StoreEntitySet="TAIKHOAN">
+                <ScalarProperty Name="MATK" ColumnName="MATK" />
+                <ScalarProperty Name="MALOAI" ColumnName="MALOAI" />
+                <ScalarProperty Name="TENDANGNHAP" ColumnName="TENDANGNHAP" />
+                <ScalarProperty Name="MATKHAU" ColumnName="MATKHAU" />
+                <ScalarProperty Name="MA_TTTK" ColumnName="MA_TTTK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="THONGTIN_CUAHANG">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.THONGTIN_CUAHANG">
+              <MappingFragment StoreEntitySet="THONGTIN_CUAHANG">
+                <ScalarProperty Name="MACH" ColumnName="MACH" />
+                <ScalarProperty Name="TENCUAHANG" ColumnName="TENCUAHANG" />
+                <ScalarProperty Name="CHUCUAHANG" ColumnName="CHUCUAHANG" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="SDT" ColumnName="SDT" />
+                <ScalarProperty Name="DIACHI" ColumnName="DIACHI" />
+                <ScalarProperty Name="NGAYTAO" ColumnName="NGAYTAO" />
+                <ScalarProperty Name="MATK" ColumnName="MATK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="THUONGHIEUx">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.THUONGHIEU">
+              <MappingFragment StoreEntitySet="THUONGHIEU">
+                <ScalarProperty Name="MATH" ColumnName="MATH" />
+                <ScalarProperty Name="TENTH" ColumnName="TENTH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRANGTHAIs">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.TRANGTHAI">
+              <MappingFragment StoreEntitySet="TRANGTHAI">
+                <ScalarProperty Name="MATT" ColumnName="MATT" />
+                <ScalarProperty Name="TENTT" ColumnName="TENTT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRANGTHAI_DONHANG">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.TRANGTHAI_DONHANG">
+              <MappingFragment StoreEntitySet="TRANGTHAI_DONHANG">
+                <ScalarProperty Name="MATT_DON" ColumnName="MATT_DON" />
+                <ScalarProperty Name="TENTT_DON" ColumnName="TENTT_DON" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRANGTHAI_TAIKHOAN">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.TRANGTHAI_TAIKHOAN">
+              <MappingFragment StoreEntitySet="TRANGTHAI_TAIKHOAN">
+                <ScalarProperty Name="MA_TTTK" ColumnName="MA_TTTK" />
+                <ScalarProperty Name="TEN_TTTK" ColumnName="TEN_TTTK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="QL_DOGIADUNGModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

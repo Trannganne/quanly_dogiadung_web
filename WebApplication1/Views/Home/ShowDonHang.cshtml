@@ -1,0 +1,69 @@
+﻿@{
+    ViewBag.Title = "ShowDonHang";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+@using WebApplication1.Models;
+@model List<DONHANG>
+
+<div class="container-fluid mt-4">
+    <div class="card shadow rounded-4">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Danh sách đơn hàng</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>STT</th>
+                            <th>Ngày đặt</th>
+                            <th>Ngày giao</th>
+                            <th>Khách hàng</th>
+                            <th>Mã đơn</th>
+                            <th>Phí ship</th>
+                            <th>Địa chỉ</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (DONHANG dh in Model)
+                        {
+                            i++;
+                            <tr>
+                                <td class="text-center">@i</td>
+                                <td>@dh.NGAYDAT</td>
+                                <td>@dh.NGAYGIAO</td>
+                                <td>
+                                    <strong>@dh.KHACHHANG.HOTEN</strong><br />
+                                    <small class="text-muted">@dh.KHACHHANG.SDT</small>
+                                </td>
+                                <td><span class="badge bg-secondary">@dh.MADH</span></td>
+                                <td class="text-danger fw-bold">@dh.PHISHIP</td>
+                                <td>@dh.DIACHIGIAO</td>
+                                <td>
+                                    @{
+                                        if (dh.TRANGTHAI_DONHANG.MATT_DON.Trim() == "TTDH005")
+                                        {
+                                            <span class="badge bg-success">Đã giao</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">@dh.TRANGTHAI_DONHANG.TENTT_DON</span>
+                                        }
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a href="/Home/ChiTietDonHang/?madh=@dh.MADH" class="btn btn-sm btn-outline-primary">Chi tiết</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

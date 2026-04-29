@@ -1,0 +1,281 @@
+﻿@model List<WebApplication1.Models.GioHangItem>
+@{
+    ViewBag.Title = "XemGioHang";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4" style="color: #dc3545; font-weight: bold;">
+        <i class="fa-solid fa-cart-shopping"></i> GIỎ HÀNG CỦA BẠN
+    </h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info text-center">
+            <i class="fa-solid fa-cart-shopping fa-3x mb-3"></i>
+            <h4>Giỏ hàng của bạn đang trống!</h4>
+            <p>Hãy thêm sản phẩm vào giỏ hàng để tiếp tục mua sắm.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary">
+                <i class="fa-solid fa-arrow-left"></i> Tiếp tục mua sắm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <table class="table table-hover">
+                            <thead class="table-danger">
+                                <tr>
+                                    <th>Chọn mua</th>
+                                    <th>Hình ảnh</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Đơn giá</th>
+                                    <th>Số lượng</th>
+                                    <th>Thành tiền</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="align-middle">
+                                            <input type="checkbox" name="maspChon" value="@item.MASP" class="chon-sp-checkbox"data-soluong="@item.SOLUONG" data-gia="@item.GIA"  />
+                                        </td>
+                                        <td>
+                                            <img src="~/Content/images/@item.HINHDAIDIEN"
+                                                 alt="@item.TENSP"
+                                                 style="width: 80px; height: 80px; object-fit: cover;"
+                                                 class="img-thumbnail" />
+                                        </td>
+                                        <td class="align-middle">
+                                            <strong>@item.TENSP</strong><br />
+                                            <small class="text-muted">Mã SP: @item.MASP</small>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span class="text-danger fw-bold">@item.GIA.ToString("#,##0") đ</span>
+                                        </td>
+                                        <td class="align-middle">
+                                            <div class="input-group" style="width: 120px;">
+                                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                                        onclick="capNhatSoLuong('@item.MASP', @(item.SOLUONG - 1))">
+                                                    <i class="fa-solid fa-minus"></i>
+                                                </button>
+                                                <input type="text" class="form-control text-center"
+                                                       value="@item.SOLUONG"
+                                                       id="soluong_@item.MASP"
+                                                       readonly />
+                                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                                        onclick="capNhatSoLuong('@item.MASP', @(item.SOLUONG + 1))">
+                                                    <i class="fa-solid fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span class="text-danger fw-bold">@item.THANHTIEN.ToString("#,##0") đ</span>
+                                        </td>
+                                        <td class="align-middle">
+                                            <a href="@Url.Action("XoaKhoiGioHang", "Home", new { masp = item.MASP })"
+                                               class="btn btn-danger btn-sm"
+                                               onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="mt-3">
+                            <a href="@Url.Action("XoaTatCaGioHang", "Home")"
+                               class="btn btn-outline-danger"
+                               onclick="return confirm('Bạn có chắc muốn xóa toàn bộ giỏ hàng?')">
+                                <i class="fa-solid fa-trash-can"></i> Xóa tất cả
+                            </a>
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary">
+                                <i class="fa-solid fa-arrow-left"></i> Tiếp tục mua sắm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0"><i class="fa-solid fa-calculator"></i> THÔNG TIN ĐƠN HÀNG</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tổng số lượng:</span>
+                            <strong id="lblTongSoLuong">@ViewBag.TongSoLuong sản phẩm</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tạm tính:</span>
+                            <strong id="lblTamTinh" class="text-danger">@ViewBag.TongTien.ToString("#,##0") đ</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <strong>30.000 đ</strong>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5>Tổng thanh toán:</h5>
+                            <h5 id="lblTongThanhToan" class="text-danger">@((ViewBag.TongTien + 30000).ToString("#,##0")) đ</h5>
+                        </div>
+
+                        <button type="button" class="btn btn-danger w-100 btn-lg" onclick="thanhToanDaChon()">
+                            <i class="fa-solid fa-credit-card"></i> THANH TOÁN
+                        </button>
+
+                        <div class="mt-3 p-2 bg-light rounded">
+                            <small class="text-muted">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                Thanh toán an toàn & bảo mật
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mt-3">
+                    <div class="card-body">
+                        <h6 class="text-danger"><i class="fa-solid fa-gift"></i> ƯU ĐÃI DÀNH CHO BẠN</h6>
+                        <ul class="list-unstyled small">
+                            <li><i class="fa-solid fa-check text-success"></i> Miễn phí vận chuyển cho đơn từ 500.000đ</li>
+                            <li><i class="fa-solid fa-check text-success"></i> Tích điểm thành viên</li>
+                            <li><i class="fa-solid fa-check text-success"></i> Bảo hành chính hãng</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    function capNhatSoLuong(masp, soluong) {
+        if (soluong < 1) {
+            if (confirm('Bạn có muốn xóa sản phẩm này khỏi giỏ hàng?')) {
+                window.location.href = '@Url.Action("XoaKhoiGioHang", "Home")?masp=' + masp;
+            }
+            return;
+        }
+
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '@Url.Action("CapNhatGioHang", "Home")';
+
+        var inputMasp = document.createElement('input');
+        inputMasp.type = 'hidden';
+        inputMasp.name = 'masp';
+        inputMasp.value = masp;
+        form.appendChild(inputMasp);
+
+        var inputSoluong = document.createElement('input');
+        inputSoluong.type = 'hidden';
+        inputSoluong.name = 'soluong';
+        inputSoluong.value = soluong;
+        form.appendChild(inputSoluong);
+
+        document.body.appendChild(form);
+        form.submit();
+
+        // **Cập nhật số lượng trên giao diện ngay lập tức**
+        var inputSL = document.getElementById('soluong_' + masp);
+        if (inputSL) {
+            inputSL.value = soluong;
+        }
+
+        // **Cập nhật data-soluong của checkbox tương ứng**
+        var chk = document.querySelector('.chon-sp-checkbox[value="' + masp + '"]');
+        if (chk) {
+            chk.dataset.soluong = soluong;
+        }
+
+        // **Cập nhật lại thông tin đơn hàng**
+        capNhatThongTinDonHang();
+    }
+</script>
+
+<script>
+    function thanhToanDaChon() {
+    var checked = document.querySelectorAll('.chon-sp-checkbox:checked');
+
+    if (checked.length === 0) {
+        alert("Vui lòng chọn ít nhất 1 sản phẩm để thanh toán!");
+        return;
+    }
+
+    var form = document.createElement("form");
+    form.method = "POST";
+    form.action = '@Url.Action("ThanhToan", "Home")';
+
+    checked.forEach(function (cb) {
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "maspChon";
+        input.value = cb.value;
+        form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+}
+
+</script>
+
+<script>
+    function capNhatThongTinDonHang() {
+        let chkItems = document.querySelectorAll(".chon-sp-checkbox");
+        let tongSL = 0;
+        let tongTien = 0;
+
+        chkItems.forEach(chk => {
+            if (chk.checked) {
+                let sl = parseInt(chk.dataset.soluong);
+                let gia = parseInt(chk.dataset.gia);
+                tongSL += sl;
+                tongTien += sl * gia;
+            }
+        });
+
+        // Cập nhật lại phần hiển thị
+        document.getElementById("lblTongSoLuong").innerText = tongSL + " sản phẩm";
+        document.getElementById("lblTamTinh").innerText = tongTien.toLocaleString() + " đ";
+        document.getElementById("lblTongThanhToan").innerText = (tongTien + 30000).toLocaleString() + " đ";
+    }
+
+    // Bắt sự kiện khi checkbox thay đổi
+    document.addEventListener("change", function (e) {
+        if (e.target.classList.contains("chon-sp-checkbox")) {
+            capNhatThongTinDonHang();
+        }
+    });
+
+    // Gọi khi load trang
+    window.onload = capNhatThongTinDonHang;
+
+</script>
+
+<style>
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .card-header {
+        border-radius: 10px 10px 0 0 !important;
+    }
+</style>
+

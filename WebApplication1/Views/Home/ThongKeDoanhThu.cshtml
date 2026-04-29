@@ -1,0 +1,27 @@
+﻿@using WebApplication1.Models;
+@model List<DoanhThu>
+
+<h2>Thống kê doanh thu năm 2024</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Doanh thu (VNĐ)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>Tháng @item.Ngay</td>
+                <td>@item.tongDoanhThu đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>
+    Tổng doanh thu:
+    @Model.Sum(x => x.tongDoanhThu) đ
+</h4>

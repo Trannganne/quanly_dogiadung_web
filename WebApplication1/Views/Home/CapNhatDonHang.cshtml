@@ -1,0 +1,36 @@
+﻿
+@{
+    ViewBag.Title = "CapNhatDonHang";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    List<TRANGTHAI_DONHANG> ds_ttdh=ViewBag.ds_ttdh as List<TRANGTHAI_DONHANG>;
+}
+@using WebApplication1.Models;
+@model DONHANG
+
+<h2 class="text-center">Cập nhật đơn hàng</h2>
+
+<form method="post" action="/Home/CapNhat_DonHang">
+    <input type="hidden" name="MADH" value="@Model.MADH" />
+    <label>Họ tên: </label><span>@Model.KHACHHANG.HOTEN</span><br />
+    <label>Số điện thoại: </label>
+    <input type="text" name="sdt" value="@Model.KHACHHANG.SDT" /><br />
+    <label>Địa chỉ giao: </label>
+    <input type="text" name="diachigiao" value="@Model.DIACHIGIAO" /><br />
+
+    <div class="mb-3">
+        <label class="form-label"><i class="fa-solid fa-wallet"></i> Trạng thái đơn hàng <span class="text-danger">*</span></label>
+        <select name="mapt" class="form-select" style="width: 250px" required>
+            <option  value="@Model.MATT_DON">@Model.TRANGTHAI_DONHANG.TENTT_DON</option>
+            @foreach (var pt in ds_ttdh)
+            {
+                <option value="@pt.MATT_DON">@pt.TENTT_DON</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-outline-danger">Cập nhật</button>
+</form>
+
+
+
+

@@ -1,0 +1,119 @@
+﻿@model WebApplication1.Models.SANPHAM
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using (Html.BeginForm("Create", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container mt-4">
+        <div class="card shadow rounded-4">
+            <div class="card-header bg-dark text-white text-center">
+                <h3 class="mb-0">Thêm sản phẩm mới</h3>
+            </div>
+
+            <div class="card-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                <table class="table table-bordered align-middle">
+                    <tbody>
+                        <tr>
+                            <th style="width: 25%">Mã sản phẩm</th>
+                            <td>
+                                @Html.EditorFor(model => model.MASP, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.MASP, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Tên sản phẩm</th>
+                            <td>
+                                @Html.EditorFor(model => model.TENSP, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TENSP, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Mô tả</th>
+                            <td>
+                                <textarea id="mota" name="MOTA" class="form-control">Mô tả thông tin sản phẩm</textarea>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Giá</th>
+                            <td>
+                                @Html.EditorFor(model => model.GIA, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.GIA, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Số lượng tồn</th>
+                            <td>
+                                @Html.EditorFor(model => model.SOLUONGTON, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.SOLUONGTON, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Danh mục</th>
+                            <td>
+                                @Html.DropDownList("MADM", null, "-- Chọn danh mục --", new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.MADM, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Thương hiệu</th>
+                            <td>
+                                @Html.DropDownList("MATH", null, "-- Chọn thương hiệu --", new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.MATH, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Trạng thái</th>
+                            <td>
+                                @Html.DropDownList("MATT", null, "-- Chọn trạng thái --", new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.MATT, "", new { @class = "text-danger" })
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Hình đại diện</th>
+                            <td>
+                                <input type="file" name="fileUpload" class="form-control" />
+                                <span class="text-danger">@ViewBag.thongbao</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Hình ảnh chi tiết</th>
+                            <td>
+                                <input type="file" name="file_dshinh" multiple class="form-control" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="d-flex justify-content-between">
+                    <a href="@Url.Action("Index_1")" class="btn btn-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-success">Lưu sản phẩm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="@Url.Content("~/Content/tinymce/js/tinymce/tinymce.min.js")"></script>
+    <script>
+        tinymce.init({
+            selector: 'textarea#mota',
+            license_key: 'gpl',
+            height: 300
+        });
+    </script>
+}

@@ -1,0 +1,12 @@
+﻿
+@using WebApplication1.Models;
+@model List<SP_BANCHAY>
+
+<ul>
+    @foreach (SP_BANCHAY sp in Model)
+    {
+        <li>
+            @sp.Tensp
+        </li>
+    }
+</ul>

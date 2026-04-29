@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+@using WebApplication1.Models;
+@model SANPHAM
+
+<h2 class="text-white text-center" style="background-color: black">Bạn có chắc chắn muốn xóa sản phẩm này?</h2>
+<table style="border-collapse: collapse; border: 1px solid black;">
+    <tr>
+        <td style="border: 1px solid black;font: 18" width="100px"><b>Mã sản phẩm</b></td>
+        <td style="border: 1px solid black;">@Model.MASP</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Tên sản phẩm</b></td>
+        <td style="border: 1px solid black;">@Model.TENSP</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Mô tả</b></td>
+        <td style="border: 1px solid black;">@Model.MOTA</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Giá</b></td>
+        <td style="border: 1px solid black;">@Model.GIA</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Số lượng tồn</b></td>
+        <td style="border: 1px solid black;">@Model.SOLUONGTON</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Danh mục</b></td>
+        <td style="border: 1px solid black;">@Model.DANHMUC.TENDM</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Thương hiệu</b></td>
+        <td style="border: 1px solid black;">@Model.THUONGHIEU.TENTH</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Trạng thái</b></td>
+        <td style="border: 1px solid black;">@Model.TRANGTHAI.TENTT</td>
+    </tr>
+
+    <tr>
+        <td style="border: 1px solid black;" width="100px"><b>Hình đại diện</b></td>
+        <td style="border: 1px solid black;"><img width="70px" height="70px" src="~/Content/images/@Model.HINHDAIDIEN" /></td>
+    </tr>
+
+    <tr>
+
+        <td style="border: 1px solid black;" width="100px"><b>Danh sách hình</b></td>
+        <td style="border: 1px solid black;">
+            <div class="d-flex flex-wrap justify-content-start gap-2">
+                @if (!string.IsNullOrEmpty(Model.DSHINH))
+                {
+                    foreach (var hinh in Model.DSHINH.Split(','))
+                    {
+                        <img width="60" height="60"
+                             src="~/Content/images/@hinh"
+                             class="img-thumbnail"
+                             style="cursor:pointer;"
+                             data-bs-toggle="modal"
+                             data-bs-target="#imageModal"
+                             onclick="document.getElementById('modalImg').src=this.src" />
+                    }
+                }
+                else
+                {
+                    <p>Không có hình chi tiết nào!</p>
+                }
+            </div>
+        </td>
+    </tr>
+</table>
+
+
+
+@using (Html.BeginForm("Delete", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.MASP)
+
+    <div class="form-check mt-3">
+        <input type="checkbox" class="form-check-input" id="xoahinh" name="xoaHinh" value="true" />
+        <label class="form-check-label" for="xoahinh">Xóa cả hình ảnh khỏi thư mục</label>
+    </div>
+
+    <div class="form-actions no-color">
+        <input type="submit" value="Delete" class="btn btn-default" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+}

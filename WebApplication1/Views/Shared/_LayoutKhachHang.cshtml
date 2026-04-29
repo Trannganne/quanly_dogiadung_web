@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+@using WebApplication1.Models;
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* Thêm CSS cho badge giỏ hàng */
+        .nav-link {
+            position: relative;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 0.25em 0.5em;
+            min-width: 20px;
+        }
+    </style>
+</head>
+<body style="background-image: url('/Content/khaitruong.png') ;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: wheat;">
+
+    <div class="container-fluid">
+        <div class="row bg-danger" style="color: white">
+            <div class="col-3 text-center" style="margin-top: 5px">
+                <h3 style="font-family: 'Cooper Black', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-size: 35px">05 - Không Phai</h3>
+
+                @{
+                    TAIKHOAN tk = Session["TAIKHOAN"] as TAIKHOAN;
+                    if (tk != null)
+                    {
+                        <a>Chào bạn! @tk.TENDANGNHAP có mã loại là: @tk.MALOAI</a>
+                    }
+                }
+            </div>
+
+            <div class="col-3">
+                <div class="input-group mb-3" style="margin-top: 5px">
+                    <input type="text" class="form-control" placeholder="Bạn cần tìm gì?" aria-label="Recipient's username">
+                    <button class="btn btn-outline-danger" type="button">
+                        @*<i class="bi bi-search"></i>*@
+                        <i class="fa-solid fa-magnifying-glass border-dark" style="color: white"></i>
+                    </button>
+                </div>
+            </div>
+            @{
+                int soLuongGioHang = 0;
+                if (Session["GioHang"] != null)
+                {
+                    var gioHang = Session["GioHang"] as List<WebApplication1.Models.GioHangItem>;
+                    if (gioHang != null)
+                    {
+                        soLuongGioHang = gioHang.Sum(item => item.SOLUONG);
+                    }
+                }
+            }
+            <div class="col-6">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link active position-relative" href="@Url.Action("XemGioHang", "Home")" style="color: white; margin-top: 5px">
+                            <i class="fa-solid fa-cart-shopping" style="margin-right:5px"></i> Giỏ hàng
+                            @if (soLuongGioHang > 0)
+                            {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+                                    @soLuongGioHang
+                                    <span class="visually-hidden">sản phẩm trong giỏ</span>
+                                </span>
+                            }
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        @{
+                            if (tk != null && tk.MALOAI.Trim().ToUpper() == "L002")
+                            {
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false"
+                                   style="color:white; margin-top:5px;">
+                                    <i class="fa-solid fa-user" style="margin-right:5px;"></i> Tài khoản
+                                </a>
+
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Lịch sử mua hàng</a></li>
+                                    <li><a class="dropdown-item" href="/Home/Index_1">Trang quản trị</a></li>
+                                    <li><a class="dropdown-item" href="/Account/DangXuat">Đăng xuất</a></li>
+                                </ul>
+                            }
+                            else
+                            {
+                                if (tk != null && tk.MALOAI.Trim().ToUpper() == "L001")
+                                {
+                                    <a class="nav-link dropdown-toggle" href="#" role="button"
+                                       data-bs-toggle="dropdown" aria-expanded="false"
+                                       style="color:white; margin-top:5px;">
+                                        <i class="fa-solid fa-user" style="margin-right:5px;"></i> Tài khoản
+                                    </a>
+
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="/Home/LichSuMuaHang/?matk=@tk.MATK">Lịch sử mua hàng</a></li>
+                                        <li><a class="dropdown-item" href="/Account/DangXuat">Đăng xuất</a></li>
+                                    </ul>
+                                }
+                            }
+                        }
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" style="color: white; margin-top: 5px">
+                            <i class="fa-solid fa-phone" style="margin-right:5px"></i> Liên hệ
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/timkiem" style="color: white; margin-top: 5px">
+                            <i class="fa-solid fa-magnifying-glass border-dark" style="color: white; margin-right: 5px"></i> Tìm kiếm
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+
+                        @{
+                                if (tk != null)
+                                {
+                                    <a class="nav-link" href="/Account/DangXuat" style="color: white; margin-top: 5px">
+                                        <i class="fa-solid fa-arrow-right-from-bracket" style="color: white; margin-right: 5px"></i> Đăng xuất
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="nav-link" href="/Account/DangNhap" style="color: white; margin-top: 5px">
+                                        <i class="fa-solid fa-right-to-bracket" style="color: white; margin-right: 5px"></i> Đăng nhập
+                                    </a>
+                                }
+                            }
+
+                        
+
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+        <div class="row bg-white text-center" style="height: 25px">
+            <div class="col-3 text-dark text-center">
+                <i class="fa-solid fa-book" style="margin-right:5px;color:red; "></i>Hàng ngàn ưu đãi
+            </div>
+            <div class="col-3 text-dark text-center">
+                <i class="fa-solid fa-truck-fast" style="color: red; margin-right: 5px; "></i> Giao lắp, bảo hành chuyên nghiệp
+            </div>
+            <div class="col-3 text-dark text-center">
+                <i class="fa-solid fa-medal" style="color: red; margin-right: 5px; "></i> Hàng chất lượng cao
+            </div>
+            <div class="col-3 text-dark text-center">
+                <i class="fa-solid fa-gem" style="color: red; margin-right: 5px;"></i> Phục vụ tận tình
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-3">
+                @*<p class="border bg-dark " style="color: white; border-radius:5px">Danh mục sản phẩm</p>*@
+                @Html.Action("menu_loai")
+            </div>
+            <div class="col-9" style="background-color:white">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

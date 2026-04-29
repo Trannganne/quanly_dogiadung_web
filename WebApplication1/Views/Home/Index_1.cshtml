@@ -1,0 +1,89 @@
+﻿@{
+    ViewBag.Title = "Index_1";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using WebApplication1.Models;
+
+<div class="container-fluid mt-3">
+    <!-- Doanh thu chart / thống kê -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow rounded-4">
+                <div class="card-body">
+                    @Html.Action("ThongKeDoanhThu")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thống kê nhanh -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary shadow rounded-4 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-cart-shopping fa-2x mb-2"></i>
+                    <p class="mb-1">Tổng số sản phẩm</p>
+                    <h4>@ViewBag.sl_sp</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-success shadow rounded-4 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-regular fa-bell fa-2x mb-2"></i>
+                    <p class="mb-1">Đơn hàng mới</p>
+                    <h4>@ViewBag.sl_dh</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-warning shadow rounded-4 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-coins fa-2x mb-2"></i>
+                    <p class="mb-1">Doanh thu hôm nay</p>
+                    <h4>@ViewBag.doanhthu</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-dark shadow rounded-4 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-chart-line fa-2x mb-2"></i>
+                    <p class="mb-1">Tổng quan hệ thống</p>
+                    <small>Dashboard</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="row g-3">
+        <!-- Top sản phẩm -->
+        <div class="col-lg-4">
+            <div class="card shadow rounded-4 h-100">
+                <div class="card-header bg-dark text-white">
+                    <strong>Top 5 sản phẩm bán chạy</strong>
+                </div>
+                <div class="card-body">
+                    @Html.Action("Top5_banchay", "Home")
+                </div>
+            </div>
+        </div>
+
+        <!-- Placeholder đơn hàng gần đây -->
+        <div class="col-lg-8">
+            <div class="card shadow rounded-4 h-100">
+                <div class="card-header bg-secondary text-white">
+                    <strong>Đơn hàng gần đây</strong>
+                </div>
+                <div class="card-body text-muted text-center">
+                    (Bạn có thể thêm danh sách đơn hàng ở đây)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

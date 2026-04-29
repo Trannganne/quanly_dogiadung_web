@@ -1,0 +1,77 @@
+﻿
+@{
+    ViewBag.Title = "LichSuMuaHang";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+    List<CHITIET_DONHANG> ds_chitietdonhang = ViewBag.ds_chitietdonhang as List<CHITIET_DONHANG>;
+}
+@using WebApplication1.Models;
+@model List<DONHANG>
+
+@{
+    foreach (DONHANG dh in Model)
+    {
+        <label>Mã đơn hàng: @dh.MADH</label>
+        <div class="container">
+            <div class="row">
+                <div class="col-9">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th style="background-color:#e57676 !important;">
+                                    Mã sản phẩm
+                                </th>
+                                <th style="background-color:#e57676 !important;">Tên sản phẩm</th>
+                                <th style="background-color:#e57676 !important;">Hình ảnh</th>
+                                <th style="background-color:#e57676 !important;">Số lượng</th>
+                                <th style="background-color:#e57676 !important;">Giá</th>
+                                <th style="background-color:#e57676 !important;">Giảm giá</th>
+                                <th style="background-color:#e57676 !important;">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (CHITIET_DONHANG ct in ds_chitietdonhang.Where(t => t.MADH ==dh.MADH))
+                            {
+
+                            <tr>
+                                <td>@ct.MASP</td>
+                                <td>@ct.SANPHAM.TENSP</td>
+                                <td>
+                                    <img width="60px" height="70px" src="~/Content/images/@ct.SANPHAM.HINHDAIDIEN" />
+                                </td>
+                                <td>
+                                    <input name="soluong_@ct.MASP" type="number" value="@ct.SOLUONG" />
+                                </td>
+                                <td>@ct.GIA</td>
+                                <td>@ct.GIAMGIA</td>
+                                <td>@ct.THANHTIEN</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="col-3">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="background-color:#e57676 !important;">Thanh toán</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">Phí ship: @dh.PHISHIP</td>
+
+                            </tr>
+                            <tr>
+                                <td class="text-center">Tổng: @dh.TONGTHANHTOAN</td>
+                            </tr>
+                           
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    }
+}

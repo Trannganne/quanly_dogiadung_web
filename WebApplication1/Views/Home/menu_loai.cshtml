@@ -1,0 +1,28 @@
+﻿
+@{
+    Layout = null;
+    List<DANHMUC> DSDM = ViewBag.DSDM as List<DANHMUC>;
+}
+
+@using WebApplication1.Models;
+@model List<NHOMSP>
+
+
+
+<div class="dropdown">
+    <p class="border bg-dark text-center" style="color: white; border-radius:5px; height: 25px; font:18">Danh mục sản phẩm</p>
+    @foreach (NHOMSP n in Model)
+    {
+        <a class="btn btn-secondary dropdown-toggle  w-100" style="margin-bottom: 10px" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            @n.TENNHOM
+        </a>
+        <ul class="dropdown-menu">
+            @foreach (DANHMUC dm in DSDM.Where(t=>t.MANHOM==n.MANHOM))
+            {
+                <li><a class="dropdown-item" href="/Home/HTSanPhamtheoDM/?madm=@dm.MADM">@dm.TENDM</a></li>
+
+            }
+        </ul>
+    }
+
+</div>

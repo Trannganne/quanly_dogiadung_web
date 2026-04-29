@@ -1,0 +1,187 @@
+﻿
+@{
+    ViewBag.Title = "ThanhToan";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+    List<PT_THANHTOAN> DSPT = ViewBag.DSPT as List<PT_THANHTOAN>;
+}
+@using WebApplication1.Models;
+@model List<WebApplication1.Models.GioHangItem>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4" style="color: #dc3545; font-weight: bold;">
+        <i class="fa-solid fa-credit-card"></i> THANH TOÁN ĐƠN HÀNG
+    </h2>
+
+    @if (ViewBag.ThongBao != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ThongBao</div>
+    }
+
+    <form method="post" action="@Url.Action("XuLyThanhToan", "Home")">
+        <div class="row">
+            <!-- Thông tin đơn hàng -->
+            <div class="col-md-7">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0"><i class="fa-solid fa-box"></i> SẢN PHẨM ĐẶT MUA</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th>Đơn giá</th>
+                                        <th>Số lượng</th>
+                                        <th>Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="~/Content/images/@item.HINHDAIDIEN"
+                                                         alt="@item.TENSP"
+                                                         style="width: 60px; height: 60px; object-fit: cover;"
+                                                         class="img-thumbnail me-3" />
+                                                    <div>
+                                                        <strong>@item.TENSP</strong><br />
+                                                        <small class="text-muted">@item.MASP</small>
+                                                    </div>
+                                                </div>
+                                                <input type="hidden" name="maspChon" value="@item.MASP" />
+                                            </td>
+                                            <td class="align-middle">
+                                                <span class="text-danger">@item.GIA.ToString("#,##0") đ</span>
+                                            </td>
+                                            <td class="align-middle">
+                                                <span class="badge bg-secondary">x @item.SOLUONG</span>
+                                            </td>
+                                            <td class="align-middle">
+                                                <strong class="text-danger">@item.THANHTIEN.ToString("#,##0") đ</strong>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thông tin giao hàng -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0"><i class="fa-solid fa-location-dot"></i> THÔNG TIN GIAO HÀNG</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fa-solid fa-house"></i> Địa chỉ giao hàng <span class="text-danger">*</span></label>
+                            <textarea name="diachigiao"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Nhập địa chỉ giao hàng chi tiết (số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố)"
+                                      required></textarea>
+                            <small class="text-muted">Để trống nếu muốn giao đến địa chỉ trong tài khoản</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fa-solid fa-wallet"></i> Phương thức thanh toán <span class="text-danger">*</span></label>
+                            <select name="mapt" class="form-select" required>
+                                <option value="">-- Chọn phương thức thanh toán --</option>
+                                @foreach (var pt in DSPT)
+                                {
+                                    <option value="@pt.MAPT">@pt.TENPT</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <strong>Lưu ý:</strong> Vui lòng kiểm tra kỹ thông tin trước khi đặt hàng
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tổng tiền & xác nhận -->
+            <div class="col-md-5">
+                <div class="card shadow-sm sticky-top" style="top: 20px;">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0"><i class="fa-solid fa-receipt"></i> THÔNG TIN THANH TOÁN</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Tạm tính:</span>
+                            <strong>@ViewBag.TongTien.ToString("#,##0") đ</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Phí vận chuyển:</span>
+                            <strong>@ViewBag.PhiShip.ToString("#,##0") đ</strong>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between mb-4">
+                            <h5>Tổng thanh toán:</h5>
+                            <h5 class="text-danger">@ViewBag.TongThanhToan.ToString("#,##0") đ</h5>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100 btn-lg mb-3">
+                            <i class="fa-solid fa-check-circle"></i> XÁC NHẬN ĐẶT HÀNG
+                        </button>
+
+                        <a href="@Url.Action("XemGioHang", "Home")" class="btn btn-outline-secondary w-100">
+                            <i class="fa-solid fa-arrow-left"></i> Quay lại giỏ hàng
+                        </a>
+
+                        <div class="mt-4">
+                            <h6 class="text-danger"><i class="fa-solid fa-shield-halved"></i> CAM KẾT CỦA CHÚNG TÔI</h6>
+                            <ul class="list-unstyled small">
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check-circle text-success"></i>
+                                    Thanh toán an toàn & bảo mật
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check-circle text-success"></i>
+                                    Giao hàng nhanh chóng
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check-circle text-success"></i>
+                                    Hỗ trợ 24/7
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check-circle text-success"></i>
+                                    Đổi trả trong 7 ngày
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fa-solid fa-check-circle text-success"></i>
+                                    Bảo hành chính hãng
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .card-header {
+        border-radius: 10px 10px 0 0 !important;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .btn-lg {
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+</style>

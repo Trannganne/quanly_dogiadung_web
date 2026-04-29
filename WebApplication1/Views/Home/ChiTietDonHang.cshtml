@@ -1,0 +1,138 @@
+﻿@{
+    ViewBag.Title = "ChiTietDonHang";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    List<TRANGTHAI_DONHANG> ds_ttdh = ViewBag.ds_ttdh as List<TRANGTHAI_DONHANG>;
+    DONHANG donhang = ViewBag.donhang as DONHANG;
+    List<PT_THANHTOAN> ds_pt = ViewBag.ds_pt as List<PT_THANHTOAN>;
+}
+@using WebApplication1.Models;
+@model List<CHITIET_DONHANG>
+
+<div class="container-fluid mt-4">
+    <div class="card shadow rounded-4">
+        <div class="card-header bg-dark text-white text-center">
+            <h4 class="mb-0">Chi tiết đơn hàng</h4>
+        </div>
+
+        <div class="card-body">
+            <form method="post" action="/Home/CapNhat_DonHang">
+                <input type="hidden" name="MADH" value="@donhang.MADH" />
+
+                <!-- Thông tin khách hàng -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Họ tên</label>
+                        <input type="text" class="form-control" value="@donhang.KHACHHANG.HOTEN" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="text" name="sdt" class="form-control" value="@donhang.KHACHHANG.SDT" />
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Địa chỉ giao</label>
+                        <input type="text" name="diachigiao" class="form-control" value="@donhang.DIACHIGIAO" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Ngày đặt</label>
+                        <input type="text" class="form-control" value="@donhang.NGAYDAT" readonly />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Ngày giao</label>
+                        <input type="text" class="form-control" value="@donhang.NGAYGIAO" readonly />
+                    </div>
+                </div>
+
+                <!-- Trạng thái + thanh toán -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Trạng thái đơn hàng</label>
+                        <select name="matt" class="form-select" required>
+                            <option value="@donhang.MATT_DON">@donhang.TRANGTHAI_DONHANG.TENTT_DON</option>
+                            @foreach (var pt in ds_ttdh)
+                            {
+                                <option value="@pt.MATT_DON">@pt.TENTT_DON</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Phương thức thanh toán</label>
+                        <select name="mapt" class="form-select" required>
+                            <option value="@donhang.PT_THANHTOAN.MAPT">@donhang.PT_THANHTOAN.TENPT</option>
+                            @foreach (var pt in ds_pt)
+                            {
+                                <option value="@pt.MAPT">@pt.TENPT</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Bảng sản phẩm -->
+                <div class="row">
+                    <div class="col-lg-9">
+                        <div class="card shadow-sm rounded-4">
+                            <div class="card-header bg-secondary text-white">
+                                Sản phẩm trong đơn
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Mã SP</th>
+                                            <th>Tên sản phẩm</th>
+                                            <th>Hình</th>
+                                            <th>Số lượng</th>
+                                            <th>Giá</th>
+                                            <th>Giảm</th>
+                                            <th>Thành tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (CHITIET_DONHANG ct in Model)
+                                        {
+                                            <tr>
+                                                <td>@ct.MASP</td>
+                                                <td>@ct.SANPHAM.TENSP</td>
+                                                <td>
+                                                    <img src="~/Content/images/@ct.SANPHAM.HINHDAIDIEN"
+                                                         class="img-thumbnail"
+                                                         style="width:60px;height:70px;object-fit:cover;" />
+                                                </td>
+                                                <td>
+                                                    <input name="soluong_@ct.MASP" type="number" value="@ct.SOLUONG" class="form-control" style="width:80px" />
+                                                </td>
+                                                <td>@ct.GIA</td>
+                                                <td>@ct.GIAMGIA</td>
+                                                <td class="fw-bold text-danger">@ct.THANHTIEN</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh toán -->
+                    <div class="col-lg-3">
+                        <div class="card shadow-sm rounded-4">
+                            <div class="card-header bg-dark text-white text-center">
+                                Thanh toán
+                            </div>
+                            <div class="card-body text-center">
+                                <p>Phí ship: <strong>@donhang.PHISHIP</strong></p>
+                                <p class="fs-5">Tổng: <strong class="text-danger">@donhang.TONGTHANHTOAN</strong></p>
+                                <button type="submit" class="btn btn-danger w-100">Cập nhật đơn hàng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+﻿@{
+    ViewBag.Title = "Details_SP";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+@using WebApplication1.Models;
+@model SANPHAM
+
+<div class="container mt-4">
+    <div class="card shadow rounded-4">
+        <div class="card-header bg-dark text-white text-center">
+            <h3 class="mb-0">Thông tin sản phẩm</h3>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <!-- Hình ảnh -->
+                <div class="col-md-4 text-center">
+                    <img src="~/Content/images/@Model.HINHDAIDIEN"
+                         class="img-fluid rounded shadow mb-3"
+                         style="max-height:250px; object-fit:cover;" />
+
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        @if (!string.IsNullOrEmpty(Model.DSHINH))
+                        {
+                            foreach (var hinh in Model.DSHINH.Split(','))
+                            {
+                                <img src="~/Content/images/@hinh"
+                                     class="img-thumbnail"
+                                     style="width:70px;height:70px;cursor:pointer;object-fit:cover;"
+                                     data-bs-toggle="modal"
+                                     data-bs-target="#imageModal"
+                                     onclick="document.getElementById('modalImg').src=this.src" />
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted">Không có hình chi tiết</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- Thông tin -->
+                <div class="col-md-8">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th style="width:30%">Tên sản phẩm</th>
+                                <td>@Model.TENSP</td>
+                            </tr>
+                            <tr>
+                                <th>Giá</th>
+                                <td class="text-danger fw-bold">@Model.GIA</td>
+                            </tr>
+                            <tr>
+                                <th>Mô tả</th>
+                                <td>@Html.Raw(Model.MOTA)</td>
+                            </tr>
+                            <tr>
+                                <th>Thương hiệu</th>
+                                <td>@Model.THUONGHIEU.TENTH</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Nút chức năng -->
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/Home/SANPHAM" class="btn btn-secondary">⬅ Quay lại</a>
+
+                <div class="d-flex gap-2">
+                    <a href="/Home/Edit_SP/?masp=@Model.MASP" class="btn btn-warning">✏ Sửa</a>
+                    <a href="/Home/Delete/?masp=@Model.MASP" class="btn btn-danger">🗑 Xóa</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal xem ảnh -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-dark text-center">
+            <div class="modal-body">
+                <img id="modalImg" src="" class="img-fluid rounded" />
+            </div>
+        </div>
+    </div>
+</div>

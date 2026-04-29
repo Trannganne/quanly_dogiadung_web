@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ddd0833a87d945e9a7ec31801bb6a082" Name="Diagram1">
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.CHITIET_DONHANG" Width="1.5" PointX="14.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.CHITIET_GIOHANG" Width="1.5" PointX="9.75" PointY="13.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.DANHGIA" Width="1.5" PointX="7.5" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.DANHMUC" Width="1.5" PointX="10.25" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.DONHANG" Width="1.5" PointX="10.5" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.GIOHANG" Width="1.5" PointX="7.5" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.KHACHHANG" Width="1.5" PointX="5.25" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.LOAINGUOIDUNG" Width="1.5" PointX="0.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.NGUOIBAN" Width="1.5" PointX="5.25" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.PT_THANHTOAN" Width="1.5" PointX="8.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.SANPHAM" Width="1.5" PointX="12.5" PointY="10.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.TAIKHOAN" Width="1.5" PointX="3" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.THUONGHIEU" Width="1.5" PointX="10.25" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.TRANGTHAI" Width="1.5" PointX="10.25" PointY="19.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.TRANGTHAI_DONHANG" Width="1.5" PointX="8.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_DOGIADUNGModel.TRANGTHAI_TAIKHOAN" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_CHITIET_DH" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_CHITIET_SP" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_CTGH_GH" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_CTGH_SP" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_DANHGIA_KH" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_DANHGIA_SP" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_SP_DM" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_DONHANG_KHACH" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_DONHANG_PT" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_DONHANG_TT_DON" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_GIOHANG" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_KHACHHANG_TK" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_TAIKHOAN" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_NGUOIBAN_TK" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_SP_NB" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_SP_TH" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_SP_TT" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_DOGIADUNGModel.FK_TAIKHOAN_TTTK" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

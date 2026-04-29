@@ -1,0 +1,30 @@
+﻿
+@using WebApplication1.Models;
+@model List<SANPHAM>
+
+<div class="container">
+    <div class="row">
+        @foreach (var sp in Model)
+        {
+            <div class="col-3">
+                <div class="card" style="width: 15rem;margin-top:10px;height:400px">
+                    <img class="card-img-top" style="height: 165px; object-fit:fill;" src="~/Content/images/@sp.HINHDAIDIEN" />
+
+                    <div class="card-body" style="color:black">
+                        <h5 class="card-title" style="height:70px">@sp.TENSP</h5>
+                        <p class="card-text">Price: @sp.GIA vnđ</p>
+                        <a href="@Url.Action("ThemGioHang", "Home", new { masp = sp.MASP })"
+                           class="btn btn-danger">
+                            <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ hàng
+                        </a>
+                        <a href="@Url.Action("Chitiet_SP_KH", "Home", new { masp = sp.MASP })"
+                           class="btn btn-outline-danger">
+                            <i class="fa-solid fa-eye"></i> Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

@@ -1,0 +1,80 @@
+﻿@{
+    ViewBag.Title = "Đăng ký";
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="col-lg-8 col-md-10">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-5">
+
+                <h3 class="text-center fw-bold mb-4 text-primary">
+                    <i class="bi bi-person-plus-fill me-2"></i>Đăng ký tài khoản
+                </h3>
+
+                <form method="post" action="/Account/DangKy">
+
+                    <div class="row g-4">
+                        <!-- Cột trái -->
+                        <div class="col-md-6">
+                            <div>
+                                <label class="form-label fw-semibold">Họ tên</label>
+                                <input type="text" name="HOTEN" class="form-control rounded-3"
+                                       placeholder="Nhập họ và tên" required />
+                            </div>
+
+                            <div>
+                                <label class="form-label fw-semibold">Email</label>
+                                <input type="email" name="EMAIL" class="form-control rounded-3"
+                                       placeholder="Nhập email" required />
+                            </div>
+
+                            <div>
+                                <label class="form-label fw-semibold">Số điện thoại</label>
+                                <input type="text" name="SDT" class="form-control rounded-3"
+                                       placeholder="Nhập số điện thoại" />
+                            </div>
+
+                            <div>
+                                <label class="form-label fw-semibold">Địa chỉ</label>
+                                <input type="text" name="DIACHI" class="form-control rounded-3"
+                                       placeholder="Nhập địa chỉ" />
+                            </div>
+                        </div>
+
+                        <!-- Cột phải -->
+                        <div class="col-md-6">
+                            <div>
+                                <label class="form-label fw-semibold">Tên đăng nhập</label>
+                                <input type="text" name="TENDANGNHAP" class="form-control rounded-3"
+                                       placeholder="Nhập tên đăng nhập" required />
+                            </div>
+
+                            <div>
+                                <label class="form-label fw-semibold">Mật khẩu</label>
+                                <input type="password" name="MATKHAU" class="form-control rounded-3"
+                                       placeholder="Nhập mật khẩu" required />
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary rounded-3 py-2 fw-semibold">
+                                    Đăng ký
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="text-center mt-4">
+                    <small>
+                        Đã có tài khoản?
+                        <a href="/Account/DangNhap" class="text-decoration-none fw-semibold text-primary">
+                            Đăng nhập
+                        </a>
+                    </small>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

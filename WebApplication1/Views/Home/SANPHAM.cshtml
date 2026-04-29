@@ -1,0 +1,79 @@
+﻿@{
+    ViewBag.Title = "SANPHAM";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+@using WebApplication1.Models;
+@model List<SANPHAM>
+
+<div class="container-fluid mt-3">
+
+    <!-- Thanh tìm kiếm -->
+    <div class="card shadow-sm rounded-4 mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" placeholder="Tìm theo tên sản phẩm...">
+                </div>
+
+                <div class="col-md-4">
+                    <input type="text" class="form-control" name="txt_TH" placeholder="Nhập thương hiệu">
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-danger w-100">🔍 Tìm kiếm</button>
+                </div>
+
+                <div class="col-md-2 text-end">
+                    <a class="btn btn-outline-danger w-100" href="/Home/Create">
+                        ➕ Thêm sản phẩm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách sản phẩm -->
+    <div class="row g-4">
+        @foreach (var sp in Model)
+        {
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 rounded-4 product-card">
+
+                    <div class="overflow-hidden rounded-top-4">
+                        <img src="~/Content/images/@sp.HINHDAIDIEN"
+                             class="card-img-top"
+                             style="height:180px; object-fit:cover; transition:0.3s;" />
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title" style="min-height:50px">
+                            @sp.TENSP
+                        </h6>
+
+                        <p class="text-danger fw-bold mb-2">
+                            @sp.GIA
+                        </p>
+
+                        <div class="mt-auto">
+                            <a href="/Home/Details_SP/?masp=@sp.MASP"
+                               class="btn btn-outline-danger w-100">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .product-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+        transition: 0.3s;
+    }
+</style>
